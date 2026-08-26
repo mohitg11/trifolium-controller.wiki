@@ -14,7 +14,7 @@ Every screen falls into one of these.
 |---|---|
 | **List / submenu** | A title bar, then rows, with the current one shown inverted. Trigger and Rev scroll, short-press Menu enters. A `< Back` row is always appended after the last real item. |
 | **Number / decimal edit** | Title bar, then one big centered value. Trigger and Rev step it up and down, holding auto-repeats for long ranges. Short-press saves, hold reverts to what it was before you opened it. |
-| **Option list (enum)** | Every choice shown at once, current one inverted. Used for anything with a small fixed set of options, such as Battery Type, Pusher Type or Default Mode. |
+| **Option list** | Every choice shown at once, current one inverted. Used for anything with a small fixed set of options. |
 | **Toggle** | No separate edit screen. A short-press flips it between ON and OFF right there in the list. |
 | **Text editor** | Used for Blaster Name and each fire mode's Name Override. A fixed 14-character string with one character highlighted, cycling through space, A-Z, a-z, 0-9, `-` and `_`. Trigger and Rev cycle its value, short-press Menu commits it and moves to the next character (wrapping back to the start), hold-Menu opens a **Save / Cancel / Continue Editing** list. |
 

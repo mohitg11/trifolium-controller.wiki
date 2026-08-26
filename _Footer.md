@@ -1,1 +1,0 @@
-Three things account for most "why isn't this working" questions: a row you cannot find is usually hidden by something else you have set, a setting that will not go where you want is usually bounded by **Kv** and **Battery Type** rather than by the field itself, and a change that seems not to have taken is usually one marked `Reboot`.

@@ -2,8 +2,10 @@
 
 [Home](Home)
 
+**Start here**
+- [Building and Flashing](Building-and-Flashing)
+
 **Orientation**
-- [What Changed](What-Changed)
 - [Using the Menu](Using-the-Menu)
 - [Root and Advanced](Root-and-Advanced)
 

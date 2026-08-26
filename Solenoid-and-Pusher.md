@@ -2,7 +2,7 @@
 
 *Advanced > Solenoid / Pusher. All Device scope.*
 
-Pusher hardware and its timing curve. One set for the whole blaster rather than per profile, since it describes the solenoid in front of you, not a shooting preference.
+Pusher hardware and its timing curve. One set for the whole blaster rather than per profile.
 
 | Setting | Range | Takes effect | What it does |
 |---|---|---|---|
@@ -14,16 +14,4 @@ Pusher hardware and its timing curve. One set for the whole blaster rather than 
 | **Vibration Pulse (ms)** | 0 to 20 | `Live` | Pulse width for the haptic feedback buzz Plasma uses to signal an armed dart or an overheat. 0 disables it entirely, which is the default. Keep it short: it is meant to be felt, not to move a dart. |
 | **Pusher Type** | None / Solenoid | `Reboot` | Whether a solenoid's voltage-compensated timing curve, meaning the four fields above, applies at all. |
 | **Reverse Direction** | on / off | `Live` | Flips pusher motor polarity, for a motor wired backwards. |
-| **Debounce (ms)** | 0 to 200 | `Live` | Debounce specifically for the pusher's own cycle-detection switch, not Trigger, Rev or Menu, which use Switch Debounce under [Device](Device). **No longer needs a reboot:** it re-applies to the switch as soon as you save. |
-
-## The voltage-compensated curve
-
-A solenoid pushes harder on a fresh pack than a sagging one, so a fixed extend time either under-pushes at low voltage or over-pushes at high voltage. The four fields above describe a straight line between two measured points:
-
-```
-At or above High V Threshold  ->  Extend @ High V
-At or below Low V Threshold   ->  Extend @ Low V
-Between them                  ->  interpolated
-```
-
-Measure at a full pack and a nearly-empty one, enter both, and the firmware handles everything in between. The defaults are 25ms at 16800mV and 40ms at 11800mV.
+| **Debounce (ms)** | 0 to 200 | `Live` | Debounce specifically for the pusher's own cycle-detection switch. |
