@@ -1,0 +1,22 @@
+# Profiles
+
+*Advanced > Profile.*
+
+Managing the 3 named slots described on [Home](Home).
+
+| Setting | Range | Scope | Takes effect | What it does |
+|---|---|---|---|---|
+| **Switch Profile** | Low / Medium / High | n/a | `Reboot` | Loads a different saved profile as active and reboots. Each row shows that slot's live name, not a bare number. |
+| **Copy To** | Low / Medium / High | n/a | `Live` | Copies the *currently active* profile's settings into another slot, including its whole fire-mode list. Handy for starting a new tune from your current one instead of factory defaults. The destination keeps its own name, and only the tuning data copies. No reboot, since it only writes the target slot's file. |
+| **Default Profile** | Low / Medium / High | Device | `Live` · `conditional` | Which profile loads at boot when Variable FPS is on and no select-switch position reads as pressed. Only shown when Variable FPS is on *and* Select-Fire Type is Switch, since it is unused otherwise. |
+| **Factory Reset Profile** | confirm | n/a | `Reboot` | Resets the active profile slot to factory defaults, including clearing its name back to blank and returning its mode list to the stock 3: Auto, Binary, Semi. |
+
+## What a profile holds
+
+| Group | Settings |
+|---|---|
+| RPM and timing | Per-motor or per-stage RPM, dwell time, idle time, idle RPM, spindown speed, rev safety timeout, RPM Mode |
+| Fire modes | 1 to 10 entries, each with its firing mode, burst length, target DPS, reversible flag, binary timeout, cycle inclusion and name |
+| Selector mapping | Which fire mode each switch position selects, plus Default Mode |
+
+Everything else is Device scope and shared across all three slots. Notably, motor Kv, PID gains and solenoid timing do **not** vary per profile, so a profile switch changes the tune, not the hardware description.
