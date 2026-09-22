@@ -14,14 +14,15 @@ Per-motor hardware configuration and PID tuning, which are wiring facts rather t
 | **Poles/2** | 1 to 10 | `Live` | Half the motor's magnetic pole count, needed to convert electrical RPM to real mechanical RPM. |
 | **Kv** | 500 to 5000, ±10 | `Live` | The motor's Kv rating in RPM per volt, from its spec sheet. **Load-bearing:** together with Battery Type it sets the floor and ceiling of every RPM field for this motor. See [Flywheel and RPM](Flywheel-and-RPM). |
 | **Test This Motor** | action | `Live` · `can lock` | Spins just this one motor at a fixed test speed for about 2 seconds, others held off. Refuses on the pusher's channel, as above. |
+| **Change Direction** | action | `Live` · `can lock` | Reverses which way this motor turns, by writing the ESC's own stored direction, then spins the wheel so you can see the result. Use it when a wheel turns the wrong way instead of swapping phase wires. The screen names what it just wrote, not what the ESC holds — nothing can read that back — so the spin is the real answer. Refuses on the pusher's channel. |
 
-## On ESC-driver boards, one motor channel is the pusher
+## When the pusher is on a motor channel
 
-These boards run the pusher off one of the four motor outputs, so that output is the pusher's, not a flywheel's. On the Trifolium **v1.0 ESC**, **v1.1 ESC** and **v1.2 ESC** boards it is **Motor 3**.
+Some builds drive the pusher from one of the four motor outputs instead of a FET, and that output is then the pusher's, not a flywheel's. It is usually **Motor 3**. Whether your build does this, and which channel it uses, is set in the [Web Console](Web-Console)'s Wiring tab rather than decided by the PCB.
 
-Motor 3's **Enabled** and **Test This Motor** rows are still listed, but selecting either one shows a short message and does nothing. Nothing you can do from the menu will fire the solenoid by mistake, and the same protection covers Storage Discharge and the other motors' tests.
+That channel's **Enabled**, **Test This Motor** and **Change Direction** rows are still listed, but selecting any of them shows a short message and does nothing. Nothing you can do from the menu will fire the solenoid by mistake, and the same protection covers Storage Discharge and the other motors' tests.
 
-The remaining Motor 3 rows stay editable, and simply have no effect. On FET-driver boards nothing is locked and all four motors behave the same.
+The channel's remaining rows stay editable and simply have no effect. On a FET-driven pusher nothing is locked and all four motors behave the same.
 
 ## General
 
@@ -33,3 +34,4 @@ The remaining Motor 3 rows stay editable, and simply have no effect. On FET-driv
 | **Throttle Cap** | 0 to 2000, ±10 | `Live` · `conditional` | Extra throttle headroom TBH uses on the initial rev, before its own feedback takes over. Only shown while Control Type is TBH, since PID does not use it. |
 | **Auto-Tune PID** | action | `Live` · `conditional` | Try it. |
 | **ESC Dashboard** | read-only | `Live` | Live per-motor voltage, current, temperature and stress from the ESCs, if your ESC firmware reports it. Rev works from this screen so you can see numbers while spinning. |
+| **RPM Logging** | on / off | `Live` | Arms an RPM-versus-time capture on every rev. The blaster prints the capture and reboots once it has its samples, so turn it off again for normal use. Chart it in the [Web Console](Web-Console). |

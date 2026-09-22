@@ -10,8 +10,19 @@ Everything else hardware-level, shared across all 3 profiles.
 |---|---|---|---|
 | **Reboot** | action | `Live` | Plain restart. |
 | **ESC Passthrough** | action | `Live` | Reboots straight into ESC configurator mode, so you can connect with the AM32 tool of your choice over USB. |
-| **Bootloader** | action | `Live` | Drops into the RP2040's USB mass-storage bootloader for reflashing. There is no way back from the device itself once triggered: unplug or reflash to leave. |
-| **Factory Reset All** | confirm | `Reboot` | Resets *both* the active profile and all device settings. |
+| **Bootloader** | action | `Live` | Drops into the RP2040's USB mass-storage bootloader for reflashing. There is no way back from the device itself once triggered: unplug or reflash to leave. You rarely need this now — the [Web Console](Web-Console) can flash over USB without it. |
+| **Factory Reset All** | confirm | `Reboot` | Resets *both* the active profile and all device settings. **Your wiring is kept**, so a reset never leaves a blaster only a computer can rescue. |
+
+## Boot actions
+
+Hold a switch while powering on and the blaster does something other than start normally. Which switch does what is yours to set, from the [Web Console](Web-Console)'s Device tab, and any of the switches can be given any action.
+
+| Action | What it does |
+|---|---|
+| **Bootloader** | Comes up ready to be reflashed. On the menu and rev switches by default. |
+| **ESC Passthrough** | Comes up handing the ESC pins to an AM32 configurator. On the trigger by default. Hold the same switch again to leave and carry on booting. |
+| **Idle Hold** | Comes up with the flywheels sitting at idle RPM rather than stopped, so they are already turning when you pull. Stays on until you power off, or turn it off from the root menu's **Idle Mode**. |
+| **None** | Nothing. The default for everything else. |
 
 ## Display
 
@@ -29,6 +40,7 @@ Everything else hardware-level, shared across all 3 profiles.
 |---|---|---|---|
 | **Blaster Name** | 14 chars | `Live` | Shown on the home screen and the About screen. Uses the on-device text editor. |
 | **LED Warning** | No Warning / Low Batt / Warning Batt | `Live` · `conditional` | What battery condition blinks the status LED, if your board has one. Hidden entirely on boards with no LED wired. |
+| **Safety Switch** | wired / not | `Reboot` · `conditional` | A switch that forces the blaster to SAFE while engaged, whatever firing mode is selected — no rev, no fire. It beats everything, including the ESC dashboard. A blaster with no safety pin wired never shows this. Set the pin in the console's Wiring tab. |
 | **Dual Stage Trigger** | on / off | `Live` · `conditional` | On: the trigger's own two contact stages replace a separate Rev switch, so a light press revs and a full press fires. Hidden when no rev pin is wired at all. Note that Plasma ignores the rev stage entirely. |
 | **Switch Debounce (ms)** | 5 to 50, ±5 | `Live` | Debounce window for Trigger, Rev, all 3 Select switches, and the Menu button. Lower reacts faster to intentional fast double-taps but is more sensitive to switch bounce, and higher is the opposite. |
 | **Menu Hold Time** | 1 to 5s, ±0.5s | `Live` | How long you have to hold Menu for it to count as a hold, meaning open the menu or go back, instead of a short press. |

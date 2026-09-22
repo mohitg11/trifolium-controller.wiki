@@ -1,16 +1,64 @@
 # Building and Flashing
 
-You need [VSCode](https://code.visualstudio.com/) with the **PlatformIO IDE** extension installed. Nothing else: PlatformIO downloads the RP2040 toolchain and every library the project depends on the first time you build.
+Most people never need to build anything. The released firmware fits every supported board, and you tell it which board you have once, from the web console. Building from source is for changing the firmware itself, and is covered at the end.
 
-## 1. Clone the repository
+## 1. Get the firmware
+
+Download the latest `.uf2` from the [releases page](https://github.com/davidpyo/trifolium-controller/releases/latest). One file, the same one for every board.
+
+You also want the web console: `trifolium/tools/serial-config.html` from the repository. Save it anywhere and open it by double-clicking. It is a single file that runs straight off your disk, with nothing to install and no server involved. See [Web Console](Web-Console).
+
+## 2. Flash it
+
+The console can do this over USB, so a fresh board needs no toolchain at all.
+
+Press **Flash Firmware**, choose the `.uf2` you downloaded, and follow the prompts. It offers to save a backup of your settings first, which is worth taking.
+
+If the board has never run this firmware, or is unresponsive, hold **BOOTSEL** while plugging in the USB cable so it comes up in bootloader mode. A board already running Trifolium can be sent there from the menu instead: **Advanced > Device > Reboot > Bootloader**.
+
+Flashing keeps your settings. They live in the board's own storage, not in the firmware image, so they survive every later flash.
+
+## 3. Tell it which board you have
+
+A newly flashed board comes up **unwired**: it drives no pins at all, so no motors spin, no solenoid fires, and the screen stays dark. This is deliberate. The firmware has no idea what it is fitted to yet, and guessing wrong would drive the wrong pins.
+
+Connect the console and it will ask. Pick your board from the list, press **Load this wiring and restart**, and that is the setup done. The board remembers, so this is once per board rather than once per flash.
+
+If your board is not listed, choose **My board is not listed — wire it by hand**, which opens the Wiring tab with every pin unset so you can enter them one at a time. Nothing is driven until you tick **Wiring Configured** and write.
+
+> **Pick the board you actually have.** A wrong choice drives the wrong pins on real hardware.
+
+## 4. Set it up for your build
+
+Everything else is editable and saved on the blaster. Work through it in this order, since each step feeds the next:
+
+1. **Motors & PID**, per motor: confirm `Enabled`, `Kv` and `Poles/2` match your hardware, and use **Test This Motor** to check each channel spins the wheel you expect. If one spins the wrong way, **Change Direction** fixes it without rewiring.
+2. **Battery > Battery Type**, so the RPM ceilings and voltage cutoff are right.
+3. **Flywheel / RPM**, for your actual RPM targets. See [Flywheel and RPM](Flywheel-and-RPM).
+4. **Solenoid / Pusher**, for extend and retract timing. See [Solenoid and Pusher](Solenoid-and-Pusher).
+5. **Select-Fire**, to build the fire modes you want. See [Select-Fire](Select-Fire).
+
+All of it is reachable from both the OLED menu and the console, whichever you prefer.
+
+There are worked examples in `trifolium/example_configs/`, for a Diana and for a fencer build. Load one from the console with **Load > Full Backup** to start from a known set of values rather than from defaults. They were written by hand rather than captured from a working blaster, so check the solenoid timings and voltage cutoffs against your own hardware before firing.
+
+## 5. First boot
+
+Open the console's log pane, or a serial monitor at **115200 baud**, if you want to watch it come up. It reports boot progress and any faults, but nothing routine.
+
+If something is wired in a way the chip cannot do — two things on one pin, an I2C pair that no hardware block can serve — the blaster does not refuse to start. It gives up the least important thing, keeps running, and tells you what it dropped: on the screen, in the boot log, and in the console's **Wiring** tab. Your stored settings are left exactly as you entered them, so fixing the pin is all it takes.
+
+## Building from source
+
+Only needed if you are changing the firmware.
+
+You need [VSCode](https://code.visualstudio.com/) with the **PlatformIO IDE** extension. PlatformIO downloads the RP2040 toolchain and every library the first time you build.
 
 ```bash
 git clone https://github.com/mohitg11/trifolium-controller.git
 ```
 
-## 2. Open the right folder
-
-The PlatformIO project is the **`trifolium` subfolder**, not the repository root:
+Open the **`trifolium` subfolder**, not the repository root:
 
 ```
 trifolium-controller/          <- do NOT open this
@@ -21,125 +69,6 @@ trifolium-controller/          <- do NOT open this
 
 In VSCode use **File > Open Folder** and pick `trifolium-controller/trifolium`. If PlatformIO's toolbar does not appear, or you see "No PlatformIO project found", you have opened the parent by mistake.
 
-## 3. Tell the firmware about your blaster
+Connect the board and press **Upload** on the PlatformIO toolbar, or run `pio run -t upload`. The first build is slow, several minutes, while the toolchain downloads. Later builds take seconds.
 
-Open `src/CONFIGURATION.h`. Most settings are adjustable from the on-device menu once you are running, so there are only four things worth setting here first.
-
-### Board revision
-
-Near the top, set `board` to the PCB you actually have. The available names are listed in the comment right underneath:
-
-```cpp
-inline boards_t board = trifolium_v1_2_fet_driver;
-```
-
-Getting this wrong means the firmware drives the wrong pins, so check your board. Note that FET and ESC variants of the same revision are different entries: the ESC boards drive the pusher through a motor output, which has consequences covered under [Motors and PID](Motors-and-PID).
-
-### Which motors you have, and their Kv
-
-In `kDefaultDeviceSettings`, the `motorConfig` block has one entry per channel. Out of the box, channels 2 and 4 are enabled and channels 1 and 3 are not, which suits a two-motor cage:
-
-```cpp
-{.enabled = true, .stage = STAGE_1, .kp = 0.2f, .ki = 0.5f,
- .motorKv = 3200, .motorPolesDiv2 = 7},
-```
-
-Set `enabled` for the channels you have wired, then `motorKv` and `motorPolesDiv2` from your motor's spec sheet. `motorPolesDiv2` is half the magnet count, so a 14-pole motor is `7`.
-
-Kv is worth getting right rather than approximately right, because it sets the limits of every RPM field. See [Flywheel and RPM](Flywheel-and-RPM).
-
-### Battery and pusher
-
-Still in `kDefaultDeviceSettings`:
-
-```cpp
-.batteryType = BATTERY_4S,
-.pusherType = PUSHER_SOLENOID_OPENLOOP,
-```
-
-`batteryType` also feeds the RPM ceiling, so it is not only about the low-voltage cutoff.
-
-### Everything else can wait
-
-RPM targets, dwell and idle, solenoid timing, fire modes and select-fire wiring are all editable from the menu and saved on the blaster. There is no need to get them right at compile time. What you set in `CONFIGURATION.h` is what a **factory reset** lands on, not a fixed configuration.
-
-> **Two things to know about this file.** It is tracked in git, so your edits will conflict the next time you pull. Commit them on a branch of your own, or keep a copy outside the repository.
->
-> It also carries `CONFIG_VERSION_MAJOR` / `MINOR` / `PATCH` at the top, which must match the firmware's own version or the build stops with a clear error. That is deliberate: it catches a config from an older release that is missing settings the new firmware expects. If you hit it, start from the current `CONFIGURATION.h` and copy your values across rather than the other way round.
-
-There are two worked examples in `example_configs/`, for a Diana and for a fencer build. Read them for reference, but copy values out of them rather than replacing your `CONFIGURATION.h` wholesale, since they are not guaranteed to track the current code.
-
-## 4. Flash it
-
-Connect the board over USB and press **Upload** on the PlatformIO toolbar, the right-arrow icon. From a terminal, `pio run -t upload` does the same thing.
-
-The first build is slow, several minutes, while the toolchain and libraries download. Later builds take seconds.
-
-**If the upload cannot find the board**, it needs to be in bootloader mode:
-
-- **Never flashed before, or currently unresponsive:** hold the **BOOTSEL** button while plugging in the USB cable. The board appears as a USB drive, and PlatformIO can then upload to it.
-- **Already running this firmware:** use **Advanced > Device > Reboot > Bootloader** from the on-device menu, which does the same thing without touching the board.
-
-## 5. First boot
-
-Open the serial monitor at **115200 baud** if you want to watch it come up. It reports boot progress and errors, but nothing routine: telemetry and RPM logging are both off by default, and turning them on is covered below.
-
-Then work through the menu in this order, since each step feeds the next:
-
-1. **Advanced > Motors & PID**, per motor: confirm `Enabled`, `Kv` and `Poles/2` match your hardware, and use **Test This Motor** to check each channel spins the wheel you expect.
-2. **Advanced > Battery > Battery Type**, so the RPM ceilings and voltage cutoff are right.
-3. **Advanced > Flywheel / RPM**, to set your actual RPM targets. See [Flywheel and RPM](Flywheel-and-RPM).
-4. **Advanced > Solenoid / Pusher**, for extend and retract timing. See [Solenoid and Pusher](Solenoid-and-Pusher).
-5. **Advanced > Select-Fire**, to build the fire modes you want. See [Select-Fire](Select-Fire).
-
-If you want to start from a genuinely clean slate at any point, **Advanced > Device > Factory Reset All** returns both the profile and the device settings to the defaults compiled into `CONFIGURATION.h`.
-
-## 6. The web console
-
-Most of the blaster is configurable from the OLED menu, but a handful of settings are deliberately kept off it, and those live in the web console: `trifolium/tools/serial-config.html`.
-
-Open that file in your browser and press **Connect**. Pick the blaster from the port list your browser offers, and that is the whole setup. It talks to the board directly over USB, so there is nothing to install and no server involved.
-
-> **You need a supported browser.** Chrome, Edge or Opera, or Firefox 151 or newer. Safari does not support the underlying Web Serial API. Close the PlatformIO serial monitor first, since only one program can hold the port at a time.
-
-It has three tabs:
-
-| Tab | What it does |
-|---|---|
-| **Configuration** | **Dump Device** and **Dump Profile** read the current settings off the blaster as JSON. Edit them in the box, then **Load Device** or **Load Profile** writes them back. This is the only way to reach the settings listed in [Not in the Menu](Not-in-the-Menu), such as pin assignments and switch polarity. |
-| **Splash Screen** | Upload a custom 128x64 boot image from a PNG, or revert to the default. Takes effect on the next boot. |
-| **RPM Log & Chart** | Paste or load an RPM capture and **Chart it**. See the section below. |
-
-**Dump before you edit.** Loading device settings reboots the blaster, and a `Load Device` writes the whole set, so start from a fresh dump rather than typing JSON from scratch. If the JSON is malformed the blaster rejects it and says so, leaving the old settings alone.
-
-## 7. Turning on telemetry and RPM logging
-
-Both are off out of the box, which is why a freshly flashed board looks quiet on serial. Both are device settings, so you change them from the web console's **Configuration** tab: **Dump Device**, edit the value, **Load Device**.
-
-### Verbose telemetry
-
-```json
-"printTelemetry": true
-```
-
-Streams running state over serial, including a measured darts-per-second figure for each shot. Useful while tuning, and worth turning back off afterwards because it is a lot of output.
-
-### RPM logging
-
-```json
-"useRpmLogging": true,
-"rpmLogLength": 2000
-```
-
-`rpmLogLength` is how many samples to capture, one per millisecond, so 2000 is two seconds of data. With this on, **a capture arms automatically every time the flywheels start to rev**, and once it has collected that many samples it prints the whole thing to serial as CSV. There is no command to trigger it: rev the blaster and the capture appears.
-
-To get one:
-
-1. Turn on `useRpmLogging` as above.
-2. Open the serial monitor, or the web console's log pane, and rev the blaster.
-3. Copy the CSV block it prints.
-4. Paste it into the console's **RPM Log & Chart** tab and press **Chart it**.
-
-The chart puts flywheel RPM and pack voltage on separate axes. The [Not in the Menu](Not-in-the-Menu) page describes the column layout if you want to process a capture yourself.
-
-Leave `useRpmLogging` off for normal use. It allocates a capture buffer on every rev, and a full dump takes a moment to print. The blaster is rebooted after the capture.
+There is nothing to edit before building. No pinout is compiled in, there is one build for every board, and `src/CONFIGURATION.h` holds only the defaults that are *not* wiring — tuning, timings and thresholds — which a factory reset lands on.

@@ -4,6 +4,7 @@
 
 **Start here**
 - [Building and Flashing](Building-and-Flashing)
+- [Web Console](Web-Console)
 
 **Orientation**
 - [Using the Menu](Using-the-Menu)

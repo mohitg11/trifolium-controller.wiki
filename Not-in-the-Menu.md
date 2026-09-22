@@ -1,39 +1,48 @@
 # Not in the Menu
 
-Two different reasons a setting is not reachable from the OLED screen: it is set over Serial or the web console instead, and so is still changeable without recompiling, or it is baked in at compile time and needs a firmware rebuild.
+A handful of settings are deliberately kept off the OLED screen. None of them need a rebuild any more — they are all in the [Web Console](Web-Console), on the tab named below.
 
-The included web console, `trifolium/tools/serial-config.html`, wraps the Serial commands below in a UI. Open it, connect over USB, and it handles the raw protocol for you.
+The reason a setting is off the menu is almost always the same: changing it from the panel could take away the panel, or the button you were using to change it.
 
-> **Browser support.** The console uses the Web Serial API, which needs a desktop Chromium browser (Chrome, Edge or Opera 76+) or Firefox 151 or newer. Safari does not implement Web Serial on any platform.
+## Wiring
 
-## Serial / web console
-
-| Setting | How | What it does |
-|---|---|---|
-| **DSHOT mode** | `LOAD_DEVICE` | DSHOT300, 600 or 1200. |
-| **Verbose Serial print** | `LOAD_DEVICE` | Debug print output over Serial, including per-shot DPS measurements. |
-| **RPM logging** | `LOAD_DEVICE` | Detailed RPM-versus-time capture for analysis, including pack voltage. |
-| **Switch pin assignments** | `LOAD_DEVICE` | Which physical IO pin each of Trigger, Rev, Menu, Cycle and Select 0-2 is wired to. Kept off the on-device menu deliberately, since misconfiguring these could lock you out of the menu itself. Which Select pins are defined also decides how many Position rows appear under Set Selector Switch Modes. |
-| **Switch polarity** | `LOAD_DEVICE` | Whether each switch is wired normally-open or normally-closed. Same lockout risk as pin assignments. |
-| **Has Display** | `LOAD_DEVICE` | Whether this build has a physical OLED at all. A build without one obviously cannot offer an on-device menu to change this. |
-| **Splash Screen** | `LOAD_SPLASH` / `CLEAR_SPLASH` | Custom boot-up image, 128x64 and 1-bit. The web console has an upload button for this. Takes effect on the next boot. |
-
-## Reading an RPM capture
-
-A dumped capture is CSV: a `Voltage_mv` column, then `Motor N, TargetRPM N, Throttle N, value N` repeated per enabled motor, one row per control-loop tick.
-
-Paste it into the web console to chart it. Two things worth knowing:
-
-- Pack voltage is plotted on its own **right-hand axis**, scaled to its own range, so a 300mV sag under load is actually visible rather than a flat line against a 16V rail.
-- The horizontal axis is real **time in milliseconds** rather than a sample index, since one sample is one 1ms tick.
-
-## Compile-time only
+*Console: **Wiring** tab.*
 
 | Setting | What it does |
 |---|---|
-| **Board selection** | Which physical PCB revision this build targets: Trifolium v1.0 to v1.4, Diana, Rune, Pico Zero and so on. Fixes the real GPIO numbers behind the ESC, I2C and driver pins, since those are set by PCB traces rather than user choice. This is also what decides whether the pusher shares a pin with a motor channel, described under [Motors and PID](Motors-and-PID). |
-| **Factory defaults** | The stock profile and device settings a factory reset lands on, plus the 3 default profile names, all in `CONFIGURATION.h` alongside the board choice. One file to edit if you are compiling a build. |
-| **Fire mode list ceiling** | 10 modes per profile. The menu refuses New Fire Mode and Duplicate once you reach it. |
-| **RPM log length ceiling** | The longest capture the blaster will take, whatever you ask for over Serial. |
+| **Switch and button pins** | Which physical pin each of Trigger, Rev, Menu, Cycle, Idle, Safety and Select 0-2 is wired to. Off the menu because setting the menu button's own pin from the menu could detach the button doing the setting. Which Select pins are defined also decides how many Position rows appear under Set Selector Switch Modes. |
+| **Switch polarity** | Whether each switch rests open or closed. Same risk. |
+| **ESC, I2C, battery and LED pins** | The outputs and buses. The I2C pair has to be legal as a *pair* — two individually fine pins can still sit on blocks that cannot serve them together — so the console checks it before the blaster tries. |
+| **Pusher driver** | Whether the pusher is driven by a FET or by one of the ESC channels, and which pin or channel. How the pusher is wired is a fact about your build rather than about the PCB, so a board preset only proposes it. |
+| **Display Attached** | Whether this build has an OLED at all. A build without one obviously cannot offer a menu row to turn it back on. |
+| **Wiring Configured** | The master switch. Until it is on, the blaster drives no pins at all. |
 
-> **A factory-default change is not a migration.** Editing `CONFIGURATION.h` changes what a *fresh or reset* profile lands on. A board with an existing saved profile keeps whatever is already in flash, so to pick up a new default you either reset that profile or set the value in the menu.
+## Device
+
+*Console: **Device** tab.*
+
+| Setting | What it does |
+|---|---|
+| **Verbose Serial print** | Debug output over serial, including per-shot DPS measurements. Worth turning off again afterwards — it is a lot of output. |
+| **RPM log length** | How many samples a capture takes, one per millisecond, so 2000 is two seconds. The toggle that arms it *is* on the menu, under Motors & PID. |
+| **Splash screen** | A custom 128x64 boot image. The **Splash** tab has an upload button; any picture is converted for you. Takes effect next boot. |
+
+## Still fixed in the firmware
+
+Only ceilings remain, and none of them is a per-blaster choice:
+
+| Limit | Value |
+|---|---|
+| **Fire modes per profile** | 10. The menu refuses New Fire Mode and Duplicate once you reach it. |
+| **RPM log length ceiling** | The longest capture the blaster will take, whatever you ask for. |
+| **Profile slots** | 3. |
+
+`src/CONFIGURATION.h` still holds the factory defaults — the tuning, timings and thresholds a **factory reset** lands on. It carries no wiring at all.
+
+> **A default is not a migration.** Changing a factory default changes what a *fresh or reset* profile lands on. A blaster with settings already saved keeps them, so to pick up a new default you either reset that profile or set the value yourself.
+
+## Reading an RPM capture
+
+A capture is CSV: a `Voltage_mv` column, then `Motor N, TargetRPM N, Throttle N, value N` repeated per enabled motor, one row per control-loop tick.
+
+Paste it into the console's **RPM Log** tab to chart it, or process it yourself.

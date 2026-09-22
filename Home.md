@@ -2,7 +2,7 @@
 
 Every setting on the on-device OLED menu: what it does, whether it takes effect immediately or needs a reboot, and when it disappears from the screen because something else made it irrelevant. Plus what is not in the menu at all, and where to change it instead.
 
-Setting up a board for the first time, start with **[Building and Flashing](Building-and-Flashing)**, which covers cloning the repository, PlatformIO in VSCode, the handful of things to set in `CONFIGURATION.h` for your blaster, and what to do on first boot.
+Setting up a board for the first time, start with **[Building and Flashing](Building-and-Flashing)**. There is nothing to compile: one firmware fits every board, you tell it which one you have from the [Web Console](Web-Console), and it remembers.
 
 Already running, start with **[Using the Menu](Using-the-Menu)** for the buttons and the screen patterns. Everything after that is reference, organized the same way the menu is.
 
@@ -43,7 +43,8 @@ Because the mode list belongs to the profile, Low / Medium / High can each carry
 
 | Page | Covers |
 |---|---|
-| [Building and Flashing](Building-and-Flashing) | Clone, PlatformIO setup, editing `CONFIGURATION.h`, uploading, first boot |
+| [Building and Flashing](Building-and-Flashing) | Getting the firmware on, choosing your board, first boot, building from source |
+| [Web Console](Web-Console) | The browser tool: settings, wiring, backups, RPM charts, flashing |
 | [Using the Menu](Using-the-Menu) | Buttons, screen patterns, trigger-only builds, why rows vanish |
 | [Root and Advanced](Root-and-Advanced) | The shortcuts on the root menu and what sits under Advanced |
 | [Flywheel and RPM](Flywheel-and-RPM) | RPM targets, idle, spindown, at-speed thresholds, where RPM limits come from |
@@ -54,4 +55,4 @@ Because the mode list belongs to the profile, Low / Medium / High can each carry
 | [Battery](Battery) | Cell count, cutoffs, calibration, storage discharge |
 | [Profiles](Profiles) | Managing the 3 named slots |
 | [Device](Device) | Reboot actions, display, debounce, shot counting, factory resets |
-| [Not in the Menu](Not-in-the-Menu) | Serial-only settings, reading an RPM capture, compile-time constants |
+| [Not in the Menu](Not-in-the-Menu) | Settings kept off the screen, and where to find them instead |
