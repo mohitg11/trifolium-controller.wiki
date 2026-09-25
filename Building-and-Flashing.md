@@ -6,7 +6,7 @@ Most people never need to build anything. The released firmware fits every suppo
 
 Download the latest `.uf2` from the [releases page](https://github.com/davidpyo/trifolium-controller/releases/latest). One file, the same one for every board.
 
-You also want the web console: `trifolium/tools/serial-config.html` from the repository. Save it anywhere and open it by double-clicking. It is a single file that runs straight off your disk, with nothing to install and no server involved. See [Web Console](Web-Console).
+You also want the web console. Open it at [davidpyo.github.io/trifolium-controller](https://davidpyo.github.io/trifolium-controller/), or download `serial-config.html` from the same release and open it by double-clicking. It is a single page with nothing to install, and the downloaded copy runs straight off your disk. See [Web Console](Web-Console).
 
 ## 2. Flash it
 

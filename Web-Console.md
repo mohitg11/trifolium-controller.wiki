@@ -1,8 +1,8 @@
 # Web Console
 
-`trifolium/tools/serial-config.html` is the blaster's other face. Everything on the OLED menu is here too, plus the things a 128x64 screen cannot sensibly do: pin assignments, backups, RPM charts, a custom boot image, and flashing firmware.
+The web console is the blaster's other face. Everything on the OLED menu is here too, plus the things a 128x64 screen cannot sensibly do: pin assignments, backups, RPM charts, a custom boot image, and flashing firmware.
 
-It is one file. Save it anywhere and open it by double-clicking — there is nothing to install, no server, and no internet connection involved. It talks to the board directly over USB.
+Open it at **[davidpyo.github.io/trifolium-controller](https://davidpyo.github.io/trifolium-controller/)**, or download `serial-config.html` from a [release](https://github.com/davidpyo/trifolium-controller/releases) and open that by double-clicking. Either way it is one page with nothing to install, and it talks to the board directly over USB. The downloaded copy needs no internet connection at all.
 
 Press **Connect** and pick the blaster from the port list your browser offers.
 

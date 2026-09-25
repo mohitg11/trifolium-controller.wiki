@@ -11,6 +11,8 @@ Managing the 3 named slots described on [Home](Home).
 | **Default Profile** | Low / Medium / High | Device | `Live` · `conditional` | Which profile loads at boot when Variable FPS is on and no select-switch position reads as pressed. Only shown when Variable FPS is on *and* Select-Fire Type is Switch, since it is unused otherwise. |
 | **Factory Reset Profile** | confirm | n/a | `Reboot` | Resets the active profile slot to factory defaults, including clearing its name back to blank and returning its mode list to the stock 3: Auto, Binary, Semi. |
 
+> **No screen?** A switch held at power-on can pick the profile instead: give it a **Slot 1**, **Slot 2** or **Slot 3** [boot action](Device#boot-actions).
+
 ## What a profile holds
 
 | Group | Settings |

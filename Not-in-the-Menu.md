@@ -23,7 +23,7 @@ The reason a setting is off the menu is almost always the same: changing it from
 
 | Setting | What it does |
 |---|---|
-| **Verbose Serial print** | Debug output over serial, including per-shot DPS measurements. Worth turning off again afterwards — it is a lot of output. |
+| **Verbose Serial print** | Debug output over serial, including per-shot DPS measurements. The **Verbose Logging** button at the top of the console switches it as well; either way the blaster restarts. Worth turning off again afterwards — it is a lot of output. |
 | **RPM log length** | How many samples a capture takes, one per millisecond, so 2000 is two seconds. The toggle that arms it *is* on the menu, under Motors & PID. |
 | **Splash screen** | A custom 128x64 boot image. The **Splash** tab has an upload button; any picture is converted for you. Takes effect next boot. |
 

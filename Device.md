@@ -15,13 +15,14 @@ Everything else hardware-level, shared across all 3 profiles.
 
 ## Boot actions
 
-Hold a switch while powering on and the blaster does something other than start normally. Which switch does what is yours to set, from the [Web Console](Web-Console)'s Device tab, and any of the switches can be given any action.
+Hold a switch while powering on and the blaster does something other than start normally. Which switch does what is yours to set, in the **Held At Boot** column of the [Web Console](Web-Console)'s Wiring tab, and any of the switches can be given any action. Only a power-on counts: a restart from the menu or the console ignores held switches.
 
 | Action | What it does |
 |---|---|
 | **Bootloader** | Comes up ready to be reflashed. On the menu and rev switches by default. |
 | **ESC Passthrough** | Comes up handing the ESC pins to an AM32 configurator. On the trigger by default. Hold the same switch again to leave and carry on booting. |
 | **Idle Hold** | Comes up with the flywheels sitting at idle RPM rather than stopped, so they are already turning when you pull. Stays on until you power off, or turn it off from the root menu's **Idle Mode**. |
+| **Slot 1 / Slot 2 / Slot 3** | Comes up running that profile slot, for this power-on only: the next plain power-on is back on the usual profile. It takes priority over the select switch. The way to change FPS on a blaster with no screen, and the console lists each slot with the profile in it, such as *Slot 1 · Low*. |
 | **None** | Nothing. The default for everything else. |
 
 ## Display
