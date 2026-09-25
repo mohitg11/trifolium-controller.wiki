@@ -2,7 +2,7 @@
 
 The web console is the blaster's other face. Everything on the OLED menu is here too, plus the things a 128x64 screen cannot sensibly do: pin assignments, backups, RPM charts, a custom boot image, and flashing firmware.
 
-Open it at **[davidpyo.github.io/trifolium-controller](https://davidpyo.github.io/trifolium-controller/)**, or download `serial-config.html` from a [release](https://github.com/davidpyo/trifolium-controller/releases) and open that by double-clicking. Either way it is one page with nothing to install, and it talks to the board directly over USB. The downloaded copy needs no internet connection at all.
+Open it at **[davidpyo.github.io/trifolium-controller](https://davidpyo.github.io/trifolium-controller/)**. For a copy that needs no internet connection, press **Download for offline use** at the bottom of the page and open the saved file by double-clicking; when it can reach the site, it tells you if a newer console is out. Either way it is one page with nothing to install, and it talks to the board directly over USB.
 
 Press **Connect** and pick the blaster from the port list your browser offers.
 
@@ -41,9 +41,9 @@ If two things want the same pin, the blaster does not refuse to boot. It gives u
 
 ## Flashing firmware
 
-**Flash Firmware** takes a `.uf2` and writes it over USB, so you never need the drag-and-drop bootloader drive or a toolchain. It offers to back your settings up first.
+**Flash Firmware** writes firmware over USB, so you never need the drag-and-drop bootloader drive or a toolchain. Pick a version under **Released firmware**, which the console downloads and checks before writing, or use **Or choose a .uf2 file** for a file you already have. It offers to back your settings up first.
 
-Settings survive a flash regardless — they live in the board's own storage, not the firmware image.
+Settings survive a flash — they live in the board's own storage, not the firmware image. The exception is a [factory image](Building-and-Flashing#factory-images), which carries a blaster's config and replaces everything the blaster holds.
 
 ## RPM captures
 
