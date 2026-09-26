@@ -4,7 +4,7 @@ The web console is the blaster's other face. Everything on the OLED menu is here
 
 Open it at **[davidpyo.github.io/trifolium-controller](https://davidpyo.github.io/trifolium-controller/)**. For a copy that needs no internet connection, press **Download for offline use** at the bottom of the page and open the saved file by double-clicking; when it can reach the site, it tells you if a newer console is out. Either way it is one page with nothing to install, and it talks to the board directly over USB.
 
-Press **Connect** and pick the blaster from the port list your browser offers.
+Press **Connect** and pick the blaster from the port list your browser offers. The browser remembers it, so from then on Connect goes straight to it while it is the only blaster plugged in. For a different blaster, or to choose between two plugged in at once, press **Choose Device**.
 
 > **Browser support.** Chrome, Edge or Opera on desktop, or Firefox 151 or newer. Safari does not support the underlying Web Serial API. Flashing firmware additionally needs Chrome or Edge. Close any other serial monitor first, since only one program can hold the port at a time.
 
