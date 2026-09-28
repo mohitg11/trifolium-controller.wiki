@@ -21,11 +21,13 @@ Opened without a blaster attached, it shows a sample configuration so you can lo
 | **Wiring** | Which pin each thing is on, with a diagram of your board where one has been drawn. Also where pin conflicts are reported. |
 | **Raw JSON** | The underlying settings as text, for when you want to see exactly what is stored. |
 
+Hover over a setting's name, or a column heading in the tables, to see what it does; on a phone, press and hold it. In the fire mode list, each mode is described under its name.
+
 Edited fields are highlighted until you write them, and the header keeps a count of how many are pending, so nothing is written to the blaster until you say so.
 
 ## Backups
 
-**Backup** saves everything — device settings and all 3 profiles — to one file. **Load > Full Backup** puts it back.
+**Backup** saves everything — device settings and all 3 profiles — to one file. **Load > Full Backup** reads it into the console, and **Write to Device > Everything** puts all of it back on the blaster. Writing only the device settings or one profile leaves the rest of the backup waiting to be written.
 
 You are asked what kind of file you are loading before you pick it, so loading a profile into a device slot by mistake is refused rather than silently half-applied. You can also drag a file onto the header instead of using the menu.
 
