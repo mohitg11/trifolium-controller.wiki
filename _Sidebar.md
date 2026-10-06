@@ -16,6 +16,7 @@
 - [Select-Fire](Select-Fire)
 - [Firing Modes](Firing-Modes)
 - [Solenoid and Pusher](Solenoid-and-Pusher)
+- [Dart Switch](Dart-Switch)
 - [Battery](Battery)
 - [Profiles](Profiles)
 - [Device](Device)

@@ -30,7 +30,7 @@ Settings split into two groups, and mixing them up is the easiest way to get con
 - Per-motor KP, KI, Kv and pole count
 - Solenoid extend/retract timing and vibration pulse
 - Battery type, cutoffs and calibration
-- Pusher type, and which select-fire hardware is wired
+- Pusher type and dart sensing, which select-fire hardware is wired, and a speed pot's range
 
 **Profile** settings describe how *this loadout* shoots. There are 3 of them, called Low / Medium / High by default, and you can rename them to anything:
 
@@ -52,6 +52,7 @@ Because the mode list belongs to the profile, Low / Medium / High can each carry
 | [Select-Fire](Select-Fire) | Building the fire mode list and mapping it to hardware |
 | [Firing Modes](Firing-Modes) | What each of the 7 modes does with the trigger |
 | [Solenoid and Pusher](Solenoid-and-Pusher) | Pusher hardware and its voltage-compensated timing curve |
+| [Dart Switch](Dart-Switch) | A switch in the breech: fire only with a dart, pull back once it has gone, rev only with one |
 | [Battery](Battery) | Cell count, cutoffs, calibration, storage discharge |
 | [Profiles](Profiles) | Managing the 3 named slots |
 | [Device](Device) | Reboot actions, display, debounce, shot counting, factory resets |

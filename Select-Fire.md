@@ -9,24 +9,39 @@ A profile's fire modes are a list you build: 1 to 10 entries, added, duplicated 
 | Setting | Range | Scope | Takes effect | What it does |
 |---|---|---|---|---|
 | **Fire Modes** | submenu | Profile | `Live` | The mode list itself. Rows "Mode 1" through however many you have, each showing that mode's name, then **New Fire Mode** at the end. |
-| **Default Mode** | your mode list | Profile | `Live` · `conditional` | The fallback used when no switch position currently reads as pressed, such as a 3-way switch's middle position with only 2 pins wired. Only shown for Select-Fire Type = Switch. |
+| **Default Mode** | your mode list | Profile | `Live` · `conditional` | The fallback used when no switch position currently reads as pressed, such as a 3-way switch's middle position with only 2 pins wired, and an encoder's position with no line grounded. Only shown for Select-Fire Type = Switch or Encoder. |
 | **Active Firing Mode** | your mode list | n/a | `Live` | Sets the live mode straight away, without saving it. The on-screen equivalent of flipping a physical switch. Shown for every Select-Fire Type, and also on the root menu as **Firing Mode**. |
-| **Set Selector Switch Modes** | submenu | Profile | `Live` · `conditional` | Maps each switch position to a mode, described below. Only shown for Select-Fire Type = Switch. |
-| **Select-Fire Type** | Off / Switch / Button / Screen | Device | `Reboot` | How the mode is chosen: a physical switch position, a momentary button that cycles through modes, the on-screen picker only, or disabled entirely. |
+| **Set Selector Switch Modes** | submenu | Profile | `Live` · `conditional` | Maps each switch or encoder position to a mode, described below. Only shown for Select-Fire Type = Switch or Encoder. |
+| **Select-Fire Type** | Off / Switch / Button / Screen / Encoder | Device | `Reboot` | How the mode is chosen: a physical switch position, a momentary button that cycles through modes, the on-screen picker only, a rotary selector read as an [encoder](#encoder-selectors), or disabled entirely. Encoder needs firmware 2.2.0 and later. |
 
 ## Set Selector Switch Modes
 
 *Profile scope.*
 
-Three rows, **Position 1 / 2 / 3**, one per select pin. Each is set to a mode by name, or to **Default**, meaning that position falls through to Default Mode instead of naming a mode of its own.
+One row per position, **Position 1** up to **Position 7**. Each is set to a mode by name, or to **Default**, meaning that position falls through to Default Mode instead of naming a mode of its own.
 
-A position whose select pin is not wired on your board does not appear at all. Positions are independent, so two of them can point at the same mode, and a mode can be reachable only from the menu with no switch position at all.
+With a switch there is one row per wired select pin, so up to three. With an encoder there is one row per position its wired lines can make, besides the one with none grounded: one line gives Position 1, two give Positions 1-3, three give Positions 1-7. A position the wiring cannot reach does not appear at all. Positions are independent, so two of them can point at the same mode, and a mode can be reachable only from the menu with no position at all.
 
-> **The switch wins, but the screen wins until the switch moves.** On a Switch build, picking a mode from Active Firing Mode overrides the switch. The physical position is ignored until the switch is *actually moved*, including moved to a position that grounds nothing, at which point the switch takes authority back and your override is dropped. So an on-screen pick is not sticky across a switch flick, by design.
+> **The selector wins, but the screen wins until the selector moves.** On a Switch or Encoder build, picking a mode from Active Firing Mode overrides the selector. The physical position is ignored until the selector is *actually moved*, including moved to a position that grounds nothing, at which point the selector takes authority back and your override is dropped. So an on-screen pick is not sticky across a switch flick, by design.
 >
 > On Button builds a screen pick holds until the next button press. On Screen and Off builds nothing else touches it.
 >
-> One thing to know at power-on: Screen and Off builds always start on **Mode 1**, not Default Mode. Default Mode only applies to Switch builds.
+> One thing to know at power-on: Screen and Off builds always start on **Mode 1**, not Default Mode. Default Mode only applies to Switch and Encoder builds.
+
+## Encoder selectors
+
+*Firmware 2.2.0 and later.*
+
+Select-Fire Type **Encoder** reads the wired select pins together as one binary number, for a rotary selector or encoder that grounds a different combination of lines at each detent. Select 0 is the lowest bit, then Select 1, then Select 2, skipping any that are not wired, and a grounded line counts as 1. Two wired lines read like this:
+
+| Grounded | Position | Selects |
+|---|---|---|
+| neither | 0 | Default Mode |
+| Select 0 | 1 | Position 1's mode |
+| Select 1 | 2 | Position 2's mode |
+| both | 3 | Position 3's mode |
+
+So a two-line selector has four positions and a three-line one eight. The lines need not be neighbours: a build that wires only Select 0 and Select 2 reads them as two lines. A new position only counts once it has held for the switch debounce, so turning the knob through a detent on the way to another never selects the one in between.
 
 ## Fire Modes > Mode *n*
 

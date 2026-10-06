@@ -12,7 +12,7 @@ Per-motor hardware configuration and PID tuning, which are wiring facts rather t
 | **Stage** | Stage 1 / Stage 2 | `Reboot` | Which flywheel stage this motor belongs to. Feeds Stage RPM Mode and the home-screen RPM readout grouping. |
 | **KP / KI** | 0 to 2.00, ±0.1 | `Live` | Proportional and integral gains for this motor's speed control loop. There is no D term. |
 | **Poles/2** | 1 to 10 | `Live` | Half the motor's magnetic pole count, needed to convert electrical RPM to real mechanical RPM. |
-| **Kv** | 500 to 5000, ±10 | `Live` | The motor's Kv rating in RPM per volt, from its spec sheet. **Load-bearing:** together with Battery Type it sets the floor and ceiling of every RPM field for this motor. See [Flywheel and RPM](Flywheel-and-RPM). |
+| **Kv** | 500 to 10000, ±10 (to 5000 on firmware 2.1.1 and earlier) | `Live` | The motor's Kv rating in RPM per volt, from its spec sheet. **Load-bearing:** together with Battery Type it sets the floor and ceiling of every RPM field for this motor. See [Flywheel and RPM](Flywheel-and-RPM). |
 | **Test This Motor** | action | `Live` · `can lock` | Spins just this one motor at a fixed test speed for about 2 seconds, others held off. Refuses on the pusher's channel, as above. |
 | **Change Direction** | action | `Live` · `can lock` | Reverses which way this motor turns, by writing the ESC's own stored direction, then spins the wheel so you can see the result. Use it when a wheel turns the wrong way instead of swapping phase wires. The screen names what it just wrote, not what the ESC holds — nothing can read that back — so the spin is the real answer. Refuses on the pusher's channel. |
 

@@ -24,5 +24,6 @@ In order:
 3. [Profile](Profiles)
 4. [Motors & PID](Motors-and-PID)
 5. [Solenoid / Pusher](Solenoid-and-Pusher)
-6. [Battery](Battery)
-7. [Device](Device)
+6. [Dart Switch](Dart-Switch), only shown while a dart switch is wired
+7. [Battery](Battery)
+8. [Device](Device)

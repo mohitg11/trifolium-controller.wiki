@@ -24,7 +24,7 @@ A newly flashed board comes up **unwired**: it drives no pins at all, so no moto
 
 Connect the console and it will ask. Pick your board from the list, press **Load this wiring and restart**, and that is the setup done. The board remembers, so this is once per board rather than once per flash.
 
-If you built one of the published blasters, pick it under **Blaster config** as well, and press **Load the wiring and config, and restart**. The blaster then starts from its builders' settings instead of the firmware defaults: tuning, fire modes, all three profiles, and how the pusher is driven. The pins stay your board's. If your build wires a switch to a different pad from the board's usual one, change it in the **Wiring** tab afterwards.
+If you built one of the published blasters, pick it under **Blaster config** as well, and press **Load the wiring and config, and restart**. The blaster then starts from its builders' settings instead of the firmware defaults: tuning, fire modes, all three profiles, and how the pusher is driven. The pins are your board's. A config saved on the same board you picked also fills in any pin the board leaves unused, so one made on a bare module such as the Seeed XIAO RP2040 or the RP2040-Zero, whose presets claim no pins, brings the blaster's whole wiring with it. Read any notes that appear under the config before loading it. If your build wires a switch to a different pad from the board's usual one, change it in the **Wiring** tab afterwards.
 
 If your board is not listed, choose **My board is not listed — wire it by hand**, which opens the Wiring tab with every pin unset so you can enter them one at a time. Nothing is driven until you tick **Wiring Configured** and write.
 
@@ -36,8 +36,8 @@ Everything else is editable and saved on the blaster. Work through it in this or
 
 1. **Motors & PID**, per motor: confirm `Enabled`, `Kv` and `Poles/2` match your hardware, and use **Test This Motor** to check each channel spins the wheel you expect. If one spins the wrong way, **Change Direction** fixes it without rewiring.
 2. **Battery > Battery Type**, so the RPM ceilings and voltage cutoff are right.
-3. **Flywheel / RPM**, for your actual RPM targets. See [Flywheel and RPM](Flywheel-and-RPM).
-4. **Solenoid / Pusher**, for extend and retract timing. See [Solenoid and Pusher](Solenoid-and-Pusher).
+3. **Flywheel / RPM**, for your actual RPM targets, or the speed pot's range if you wired one. See [Flywheel and RPM](Flywheel-and-RPM).
+4. **Solenoid / Pusher**, for extend and retract timing. See [Solenoid and Pusher](Solenoid-and-Pusher). If you wired a dart switch, **Dart Switch** too: see [Dart Switch](Dart-Switch).
 5. **Select-Fire**, to build the fire modes you want. See [Select-Fire](Select-Fire).
 
 All of it is reachable from both the OLED menu and the console, whichever you prefer.
