@@ -15,7 +15,7 @@ Everything else hardware-level, shared across all 3 profiles.
 
 ## Boot actions
 
-Hold a switch while powering on and the blaster does something other than start normally. Which switch does what is yours to set, in the **Held At Boot** column of the [Web Console](Web-Console)'s Wiring tab, and any of the switches can be given any action. Only a power-on counts: a restart from the menu or the console ignores held switches.
+Hold a switch while powering on and the blaster does something other than start normally. Which switch does what is yours to set, in the **Held At Boot** column of the [Web Console](Web-Console)'s Wiring tab, and any of the switches can be given any action. The cycle switch is the exception on firmware 2.2.1 and later: the pusher rests on it, so it is held at every power-on, and it has no boot action. Only a power-on counts: a restart from the menu or the console ignores held switches.
 
 | Action | What it does |
 |---|---|

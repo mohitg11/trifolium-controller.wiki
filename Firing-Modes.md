@@ -12,6 +12,8 @@ Every fire mode in your list is one of these seven behaviours. The first five ar
 | **DEVOTION** | Fires continuously like Auto, but the *rate* climbs the longer you hold. |
 | **PLASMA** | A charge-up shot. A charge bar with 3 slots filling as they arm, and a blinking `OVERHEAT!` banner if you hold too long. |
 
+Changing mode in the middle of a burst ends it: moving the select switch or pressing the select button stops the firing after the shot already due, the way letting go does in Auto, even while you hold the trigger. Firmware 2.2.1 and later; before that, the burst carried on in the new mode.
+
 ### Haptic feedback
 
 > **Plasma can buzz the pusher as a feedback cue.** Set [Vibration Pulse](Solenoid-and-Pusher) above 0 and the solenoid fires a short pulse train when a dart slot arms (a short buzz) and when the blaster overheats (a longer one), so you can feel the charge state without watching the screen.

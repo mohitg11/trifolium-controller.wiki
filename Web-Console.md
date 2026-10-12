@@ -6,6 +6,8 @@ Open it at **[davidpyo.github.io/trifolium-controller](https://davidpyo.github.i
 
 Press **Connect** and pick the blaster from the port list your browser offers. The browser remembers it, so from then on Connect goes straight to it while it is the only blaster plugged in. For a different blaster, or to choose between two plugged in at once, press **Choose Device**.
 
+On Android there is only **Connect**, and the phone asks for permission every time, including after the blaster restarts. A write that needs a restart, a **Reboot** or an RPM capture therefore stops at that point, and the log asks you to press **Connect** to carry on. Press it, allow the blaster, and the console finishes what it was doing.
+
 > **Browser support.** Chrome, Edge or Opera on desktop, Chrome on Android over a USB cable, or Firefox 151 or newer. Safari, and every browser on an iPhone, cannot reach the blaster. Flashing firmware additionally needs Chrome or Edge, or Chrome on Android. Close any other serial monitor first, since only one program can hold the port at a time.
 
 Opened without a blaster attached, it shows a sample configuration so you can look around. Nothing you do there reaches any hardware.
